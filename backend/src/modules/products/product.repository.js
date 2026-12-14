@@ -41,3 +41,32 @@ export async function update(id, changes) {
 export async function remove(id) {
   return products.delete(id);
 }
+
+export async function findManyByIds(ids) {
+  return ids.map((id) => products.get(id)).filter(Boolean);
+}
+
+// Atomic and all-or-nothing: either every line is reserved or nothing changes.
+// There is no `await` between the check and the decrement, so no other request can interleave
+// in single-threaded Node. In SQL this becomes a transaction with
+//   UPDATE products SET stock = stock - $qty WHERE id = $id AND stock >= $qty
+// (items must have unique productIds — the order validation guarantees it).
+export async function reserveStock(items) {
+  const shortages = [];
+  for (const { productId, quantity } of items) {
+    const product = products.get(productId);
+    const available = product ? product.stock : 0;
+    if (available < quantity) shortages.push({ productId, requested: quantity, available });
+  }
+  if (shortages.length > 0) return { ok: false, shortages };
+
+  for (const { productId, quantity } of items) products.get(productId).stock -= quantity;
+  return { ok: true };
+}
+
+export async function releaseStock(items) {
+  for (const { productId, quantity } of items) {
+    const product = products.get(productId);
+    if (product) product.stock += quantity; // product may have been deleted meanwhile
+  }
+}

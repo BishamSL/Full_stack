@@ -31,3 +31,20 @@ export async function deleteProduct(id) {
   const deleted = await repo.remove(id);
   if (!deleted) throw new AppError(404, 'Product not found');
 }
+
+// ---- Used by the Order module (through orders/product.gateway.js) ----
+
+export async function getProductsByIds(ids) {
+  return repo.findManyByIds(ids);
+}
+
+export async function reserveStock(items) {
+  const result = await repo.reserveStock(items);
+  if (!result.ok) {
+    throw new AppError(409, 'Insufficient stock', result.shortages);
+  }
+}
+
+export async function releaseStock(items) {
+  await repo.releaseStock(items);
+}

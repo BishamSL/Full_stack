@@ -72,10 +72,10 @@ Follow this exact sequence. **Do not jump directly into AWS deployment.**
   - [x] Get product details.
   - [x] Product listing with pagination.
 - **Day 4 – Order Service**
-  - [ ] Create order API.
-  - [ ] Get order details.
-  - [ ] Update order status.
-  - [ ] Order history.
+  - [x] Create order API.
+  - [x] Get order details.
+  - [x] Update order status.
+  - [x] Order history.
 - **Day 5 – Database**
   - [ ] Learn PostgreSQL basics.
   - [ ] Create `users`, `products`, and `orders` tables.
