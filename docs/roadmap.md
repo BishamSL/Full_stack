@@ -64,6 +64,7 @@ Follow this exact sequence. **Do not jump directly into AWS deployment.**
   - [x] JWT authentication.
   - [x] Password hashing.
   - [x] User profile API.
+  - [x] (Extra, requested) Refresh tokens: httpOnly cookie, rotation + reuse detection, logout.
 - **Day 3 – Product Service**
   - [ ] Create product API.
   - [ ] Update product API.

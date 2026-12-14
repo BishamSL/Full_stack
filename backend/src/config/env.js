@@ -15,7 +15,9 @@ const env = {
   port: Number(process.env.PORT) || 3000,
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:4200',
   jwtSecret: process.env.JWT_SECRET || 'dev-only-insecure-secret',
-  jwtExpiresIn: process.env.JWT_EXPIRES_IN || '1d',
+  // Access token: short-lived, stateless. Refresh token: long-lived, stored (hashed) server-side.
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN || '15m',
+  refreshTokenTtlMs: (Number(process.env.REFRESH_TOKEN_TTL_DAYS) || 7) * 24 * 60 * 60 * 1000,
   bcryptRounds: Number(process.env.BCRYPT_ROUNDS) || 10,
 };
 

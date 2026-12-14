@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import cookieParser from 'cookie-parser';
 
 import env from './config/env.js';
 import healthRoutes from './routes/health.js';
@@ -12,8 +13,11 @@ import errorHandler from './middleware/errorHandler.js';
 const app = express();
 
 app.use(helmet());
-app.use(cors({ origin: env.corsOrigin }));
+// credentials: true lets the browser send/receive the refresh cookie cross-origin (4200 -> 3000).
+// It requires an exact origin (not '*'), which corsOrigin already is.
+app.use(cors({ origin: env.corsOrigin, credentials: true }));
 app.use(express.json());
+app.use(cookieParser());
 app.use(morgan(env.nodeEnv === 'production' ? 'combined' : 'dev'));
 
 app.use('/health', healthRoutes);
