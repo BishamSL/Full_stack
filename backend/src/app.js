@@ -8,6 +8,7 @@ import cookieParser from 'cookie-parser';
 import env from './config/env.js';
 import healthRoutes from './routes/health.js';
 import userRoutes from './modules/users/user.routes.js';
+import productRoutes from './modules/products/product.routes.js';
 import errorHandler from './middleware/errorHandler.js';
 
 const app = express();
@@ -22,6 +23,7 @@ app.use(morgan(env.nodeEnv === 'production' ? 'combined' : 'dev'));
 
 app.use('/health', healthRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/products', productRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Not found' });

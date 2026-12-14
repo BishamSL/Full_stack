@@ -66,11 +66,11 @@ Follow this exact sequence. **Do not jump directly into AWS deployment.**
   - [x] User profile API.
   - [x] (Extra, requested) Refresh tokens: httpOnly cookie, rotation + reuse detection, logout.
 - **Day 3 – Product Service**
-  - [ ] Create product API.
-  - [ ] Update product API.
-  - [ ] Delete product API.
-  - [ ] Get product details.
-  - [ ] Product listing with pagination.
+  - [x] Create product API.
+  - [x] Update product API.
+  - [x] Delete product API.
+  - [x] Get product details.
+  - [x] Product listing with pagination.
 - **Day 4 – Order Service**
   - [ ] Create order API.
   - [ ] Get order details.

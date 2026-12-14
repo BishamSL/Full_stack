@@ -19,6 +19,12 @@ const env = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '15m',
   refreshTokenTtlMs: (Number(process.env.REFRESH_TOKEN_TTL_DAYS) || 7) * 24 * 60 * 60 * 1000,
   bcryptRounds: Number(process.env.BCRYPT_ROUNDS) || 10,
+  // Startup seed (in-memory storage is empty on every restart). Replaced by DB seeding on Day 5.
+  seed: {
+    adminEmail: process.env.ADMIN_EMAIL,
+    adminPassword: process.env.ADMIN_PASSWORD,
+    sampleProducts: process.env.SEED_SAMPLE_PRODUCTS === 'true',
+  },
 };
 
 export default env;

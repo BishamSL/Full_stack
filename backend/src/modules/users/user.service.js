@@ -48,6 +48,13 @@ export async function register({ name, email, password }) {
   return toPublic(user);
 }
 
+// Used only by the startup seed. The public register endpoint can never create an admin.
+export async function ensureAdmin({ name, email, password }) {
+  if (await repo.findByEmail(email)) return;
+  const passwordHash = await bcrypt.hash(password, env.bcryptRounds);
+  await repo.create({ name, email, passwordHash, role: 'admin' });
+}
+
 export async function login({ email, password }) {
   const user = await repo.findByEmail(email);
   const ok = await bcrypt.compare(password, user ? user.passwordHash : DUMMY_HASH);
