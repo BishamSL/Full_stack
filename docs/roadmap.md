@@ -82,10 +82,11 @@ Follow this exact sequence. **Do not jump directly into AWS deployment.**
   - [x] Implement relationships. (users→orders→order_items, FK actions; Sequelize models + repositories now use PostgreSQL)
   - [x] Learn joins and indexes. (practice file: `docs/day5-sql-practice.sql`)
 - **Day 6 – Frontend Integration**
-  - [ ] Integrate Angular with backend.
-  - [ ] Build product listing page.
-  - [ ] Build login and registration.
-  - [ ] Build cart and order pages.
+  - [x] Integrate Angular with backend. (HttpClient + auth interceptor, silent session restore, refresh-token single-flight)
+  - [x] Build product listing page. (paginated via `?page=`)
+  - [x] Build login and registration. (reactive forms, guards, safe `returnUrl`)
+  - [x] Build cart and order pages. (browser-side cart, checkout, order history and details)
+  - [x] (Extra, requested) Admin "All orders" screen: filter by status, move orders through the lifecycle (new `GET /api/orders/all`, migration 006).
 
 ### WEEK 2 – Microservices Architecture
 **Goal:** Understand how independent services communicate.

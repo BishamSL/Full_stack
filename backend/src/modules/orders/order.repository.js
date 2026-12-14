@@ -48,8 +48,18 @@ export async function findById(id) {
 //   1) page of orders  (index orders_user_created_idx: WHERE user_id = ? ORDER BY created_at DESC)
 //   2) all lines of those orders at once  (WHERE order_id IN (...), index order_items_order_idx)
 export async function listByUser({ userId, page, limit }) {
+  return listPage({ where: { userId }, page, limit });
+}
+
+// Admin view: every customer's orders, optionally filtered by status. Newest first.
+// Served by orders_created_idx / orders_status_created_idx (migration 006).
+export async function listAll({ status, page, limit }) {
+  return listPage({ where: status ? { status } : {}, page, limit });
+}
+
+async function listPage({ where, page, limit }) {
   const { rows, count } = await Order.findAndCountAll({
-    where: { userId },
+    where,
     order: [
       ['createdAt', 'DESC'],
       ['id', 'ASC'],

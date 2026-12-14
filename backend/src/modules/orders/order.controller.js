@@ -8,6 +8,10 @@ export const list = async (req, res) => {
   res.json(await service.listMyOrders(req.user.id, req.validatedQuery));
 };
 
+export const listAll = async (req, res) => {
+  res.json(await service.listAllOrders(req.validatedQuery));
+};
+
 export const getOne = async (req, res) => {
   res.json(await service.getOrder(req.user, req.validatedParams.id));
 };

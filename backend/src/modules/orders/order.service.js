@@ -72,6 +72,15 @@ export async function listMyOrders(userId, { page, limit }) {
   };
 }
 
+// Staff view of every order (the route is admin-only).
+export async function listAllOrders({ page, limit, status }) {
+  const { items, total } = await repo.listAll({ status, page, limit });
+  return {
+    data: items,
+    pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+  };
+}
+
 export async function updateStatus(id, newStatus) {
   const order = await repo.findById(id);
   if (!order) throw new AppError(404, 'Order not found');

@@ -23,3 +23,8 @@ export const listQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(10),
 });
+
+// Admin "all orders": same pagination plus an optional status filter.
+export const adminListQuerySchema = listQuerySchema.extend({
+  status: z.enum(ORDER_STATUSES).optional(),
+});

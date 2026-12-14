@@ -25,9 +25,11 @@ npm run migrate      # creates/updates the tables
 npm run dev          # http://localhost:3000/health
 ```
 
-Frontend:
+Frontend (start the backend first; open http://localhost:4200, not 127.0.0.1, so cookies and CORS match):
 ```bash
 cd frontend
 npm install
 npm start            # http://localhost:4200
+npm test             # unit tests (needs Chrome)
 ```
+Log in as the seeded admin (`ADMIN_EMAIL` / `ADMIN_PASSWORD` from `backend/.env`) or register a customer.
