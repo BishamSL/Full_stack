@@ -77,10 +77,10 @@ Follow this exact sequence. **Do not jump directly into AWS deployment.**
   - [x] Update order status.
   - [x] Order history.
 - **Day 5 – Database**
-  - [ ] Learn PostgreSQL basics.
-  - [ ] Create `users`, `products`, and `orders` tables.
-  - [ ] Implement relationships.
-  - [ ] Learn joins and indexes.
+  - [x] Learn PostgreSQL basics.
+  - [x] Create `users`, `products`, and `orders` tables. (+ `order_items`, `refresh_tokens`; migrations in `backend/src/db/migrations`)
+  - [x] Implement relationships. (users→orders→order_items, FK actions; Sequelize models + repositories now use PostgreSQL)
+  - [x] Learn joins and indexes. (practice file: `docs/day5-sql-practice.sql`)
 - **Day 6 – Frontend Integration**
   - [ ] Integrate Angular with backend.
   - [ ] Build product listing page.

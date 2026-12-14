@@ -1,8 +1,11 @@
-// Development convenience: the in-memory stores start empty on every restart.
+// Development convenience: makes sure an admin account and some sample products exist.
+// Safe to run on every start: the admin is created only if missing, and sample products are
+// inserted only when the products table is empty (so restarts never duplicate them).
 // Called from server.js (not app.js) so importing the app in tests stays side-effect free.
 import env from './config/env.js';
 import * as userService from './modules/users/user.service.js';
 import * as productRepo from './modules/products/product.repository.js';
+import Product from './modules/products/product.model.js';
 
 const CATEGORIES = ['Electronics', 'Books', 'Clothing', 'Home', 'Sports'];
 
@@ -11,10 +14,10 @@ export default async function seed() {
 
   if (adminEmail && adminPassword) {
     await userService.ensureAdmin({ name: 'Admin', email: adminEmail, password: adminPassword });
-    console.log(`Seeded admin user: ${adminEmail}`);
+    console.log(`Admin user ready: ${adminEmail}`);
   }
 
-  if (sampleProducts) {
+  if (sampleProducts && (await Product.count()) === 0) {
     for (let i = 1; i <= 25; i++) {
       await productRepo.create({
         name: `Sample Product ${String(i).padStart(2, '0')}`,

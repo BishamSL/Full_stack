@@ -1,37 +1,41 @@
-// In-memory storage. Replaced by PostgreSQL on Week 1 Day 5 — keep the same function
-// signatures so the service layer does not change. Data is lost on restart.
-import { randomUUID } from 'node:crypto';
+// PostgreSQL storage (Sequelize). Same function signatures and return shape as the old in-memory
+// version, so user.service.js did not change.
+import { UniqueConstraintError } from 'sequelize';
+import AppError from '../../utils/AppError.js';
+import User from './user.model.js';
 
-const users = new Map(); // id -> user
+const toUser = (row) =>
+  row && {
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    passwordHash: row.passwordHash,
+    role: row.role,
+    createdAt: row.createdAt.toISOString(),
+  };
 
 export async function create({ name, email, passwordHash, role = 'customer' }) {
-  const user = {
-    id: randomUUID(),
-    name,
-    email: email.toLowerCase(),
-    passwordHash,
-    role,
-    createdAt: new Date().toISOString(),
-  };
-  users.set(user.id, user);
-  return user;
+  try {
+    const row = await User.create({ name, email: email.toLowerCase(), passwordHash, role });
+    return toUser(row);
+  } catch (err) {
+    // The UNIQUE index on lower(email) is the real guarantee: it also covers two simultaneous
+    // registrations that both passed the service's "email free?" check.
+    if (err instanceof UniqueConstraintError) throw new AppError(409, 'Email already registered');
+    throw err;
+  }
 }
 
+// Emails are stored lowercase, and the unique index is on lower(email).
 export async function findByEmail(email) {
-  const needle = email.toLowerCase();
-  for (const user of users.values()) {
-    if (user.email === needle) return user;
-  }
-  return null;
+  return toUser(await User.findOne({ where: { email: email.toLowerCase() } }));
 }
 
 export async function findById(id) {
-  return users.get(id) || null;
+  return toUser(await User.findByPk(id));
 }
 
 export async function update(id, changes) {
-  const user = users.get(id);
-  if (!user) return null;
-  Object.assign(user, changes);
-  return user;
+  const [count, rows] = await User.update(changes, { where: { id }, returning: true });
+  return count === 0 ? null : toUser(rows[0]);
 }

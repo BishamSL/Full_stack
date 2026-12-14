@@ -19,7 +19,17 @@ const env = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '15m',
   refreshTokenTtlMs: (Number(process.env.REFRESH_TOKEN_TTL_DAYS) || 7) * 24 * 60 * 60 * 1000,
   bcryptRounds: Number(process.env.BCRYPT_ROUNDS) || 10,
-  // Startup seed (in-memory storage is empty on every restart). Replaced by DB seeding on Day 5.
+  // PostgreSQL connection. Separate parts (not one URL) so special characters in the password
+  // need no escaping, and tests can switch databases by overriding only DB_NAME.
+  db: {
+    host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT) || 5432,
+    user: process.env.DB_USER || 'postgres',
+    password: process.env.DB_PASSWORD || '',
+    name: process.env.DB_NAME || 'ecommerce',
+    logging: process.env.DB_LOGGING === 'true',
+  },
+  // Startup seed: admin account + sample products (inserted only when the tables are empty).
   seed: {
     adminEmail: process.env.ADMIN_EMAIL,
     adminPassword: process.env.ADMIN_PASSWORD,

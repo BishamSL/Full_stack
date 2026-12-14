@@ -18,8 +18,10 @@ docs/       Roadmap, requirements, later: architecture & API docs
 Backend:
 ```bash
 cd backend
-cp .env.example .env
+cp .env.example .env # then set DB_PASSWORD (your local PostgreSQL password) in .env
 npm install
+npm run db:create    # creates the "ecommerce" database if missing
+npm run migrate      # creates/updates the tables
 npm run dev          # http://localhost:3000/health
 ```
 
